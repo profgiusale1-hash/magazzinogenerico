@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Magazzino Semplice</title>
+    <style>
+        /* Estetica base per renderlo leggibile ovunque */
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 800px; margin: auto; }
+        input, select, button { margin: 5px 0; padding: 10px; width: 100%; display: block; }
+        button { background: #27ae60; color: white; border: none; cursor: pointer; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+    <h1>Magazzino Giuseppe</h1>
+
+    <div id="form">
+        <input type="text" id="tipo" placeholder="Tipo (PLA, ABS, ecc)">
+        <input type="text" id="colore" placeholder="Colore">
+        <input type="text" id="fornitore" placeholder="Fornitore">
+        <input type="number" id="prezzo" placeholder="Prezzo">
+        <button onclick="inviaDati()">SALVA NEL DATABASE</button>
+    </div>
+
+    <hr>
+
+    <table id="tabella">
+        <thead><tr id="testata"></tr></thead>
+        <tbody id="corpo"></tbody>
+    </table>
+
+<script>
+    // 1. INCOLLA QUI IL TUO URL DI GOOGLE
+    const URL_GOOGLE = "IL_TUO_URL_QUI";
+
+    // 2. FUNZIONE PER LEGGERE I DATI
+    async function leggiDati() {
+        const res = await fetch(URL_GOOGLE);
+        const dati = await response = await res.json();
+        
+        // Crea automaticamente le colonne in base al foglio Excel
+        const colonne = Object.keys(dati[0]);
+        document.getElementById('testata').innerHTML = colonne.map(c => `<th>${c}</th>`).join('');
+        
+        // Riempie le righe
+        document.getElementById('corpo').innerHTML = dati.map(riga => 
+            `<tr>${colore.map(c => `<td>${riga[c]}</td>`).join('')}</tr>`
+        ).join('');
+    }
+
+    // 3. FUNZIONE PER INVIARE I DATI
+    async function inviaDati() {
+        const pacchetto = {
+            tipo: document.getElementById('tipo').value,
+            colore: document.getElementById('colore').value,
+            fornitore: document.getElementById('fornitore').value,
+            prezzo: document.getElementById('prezzo').value
+            // Se aggiungi campi nel form, aggiungili anche qui!
+        };
+
+        await fetch(URL_GOOGLE, { method: "POST", mode: "no-cors", body: JSON.stringify(pacchetto) });
+        alert("Dati inviati! Ricarica la pagina.");
+        location.reload();
+    }
+
+    leggiDati();
+</script>
+</body>
+</html>

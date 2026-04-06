@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progetti e Stampe - Giuseppe Salerno</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; margin: 0; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        header { text-align: center; border-bottom: 2px solid #27ae60; padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { color: #2c3e50; margin: 0; }
+
+        /* Sezione Articolo / Progetto */
+        .progetto { margin-bottom: 60px; border-bottom: 1px solid #eee; padding-bottom: 40px; }
+        .progetto:last-child { border-bottom: none; }
+
+        h2 { color: #27ae60; font-size: 24px; margin-top: 0; }
+        h3 { color: #2980b9; font-size: 18px; margin-top: 20px; }
+
+        .foto-container { width: 100%; margin: 20px 0; }
+        img { 
+            width: 100%; 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 8px; 
+            display: block; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .didascalia { 
+            font-size: 14px; 
+            color: #666; 
+            font-style: italic; 
+            text-align: center; 
+            margin-top: 8px; 
+            display: block;
+        }
+
+        .testo { font-size: 16px; text-align: justify; }
+        
+        .nav-link { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #2980b9; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="nav-link">← Torna al Magazzino</a>
+    
+    <header>
+        <h1>I Miei Progetti 3D</h1>
+        <p>Giuseppe Salerno Soffitta</p>
+    </header>
+
+    <article class="progetto">
+        <h2>Titolo del Progetto: Ingranaggio ASA</h2>
+        
+        <div class="foto-container">
+            <img src="foto1.jpg" alt="Stampa 3D Ingranaggio">
+            <span class="didascalia">Dettaglio della stampa in ASA colore Nero, nozzle 0.4mm</span>
+        </div>
+
+        <h3>Specifiche Tecniche</h3>
+        <p class="testo">
+            In questa sezione puoi descrivere il processo di stampa. Ad esempio: 
+            "Questo pezzo è stato stampato con una temperatura di 250°C e piatto a 100°C. 
+            La resistenza meccanica è eccellente."
+        </p>
+    </article>
+    <article class="progetto">
+        <h2>Vaso Decorativo PLA Seta</h2>
+        
+        <div class="foto-container">
+            <img src="foto2.jpg" alt="Vaso PLA">
+            <span class="didascalia">Vaso stampato in modalità Vase Mode - PLA Silk Gold</span>
+        </div>
+
+        <h3>Note sul Post-Processing</h3>
+        <p class="testo">
+            Qui puoi inserire il testo secondario. Ad esempio: 
+            "Il materiale ha una lucentezza naturale che non richiede verniciatura. 
+            Tempo di stampa: 4 ore."
+        </p>
+    </article>
+    </div>
+
+</body>
+</html>
